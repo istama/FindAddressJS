@@ -1,0 +1,220 @@
+@charset "utf-8";
+
+*,
+::before
+::after {
+  /* すべての要素に設定されている既定のpaddingとmarginをリセットする */
+  padding: 0px;
+  margin: 0px;
+
+  box-sizing: border-box; /* widthとheightをborder-widthとpaddingも含めた値として扱う */
+}
+
+body {
+  font: 16px sans-serif;
+  color: #000000;
+  line-height: 1;         /* 行間 */
+  background-color: whitesmoke;
+  padding: 0px;
+  margin: 0px;
+}
+
+.main {
+  display: flex;
+  position: relative;
+  top: 0px;
+  left: 0px;
+}
+
+.sidebar {
+  position: relative;
+  width: 290px;
+  min-width: 290px; /* これを設定しないとブラウザの幅に応じて要素の幅も自動で狭められてしまうから */
+  /* background-color: antiquewhite; */
+  padding-left: 10px;
+  margin-right: 10x;
+}
+
+.search-form {
+  position: fixed; /* スクロールしても要素が移動しないようにする */
+  /*background-color: antiquewhite;*/
+}
+
+.title {
+  font-size: 1.2em;
+}
+
+.search-text-box {
+  position: relative;     /* 現在位置を基準に相対位置を指定 */
+  display: flex;
+  width: 300px;
+  margin-bottom: 5px;
+}
+.search-word-input {
+  height: 25px;
+  width: 120px;
+  padding: 0em 1em;        /* 上下0em 左右1em*/
+  position: relative;     /* 現在位置を基準に相対位置を指定 */
+  border-style: none;     /* 要素を囲む線はなし */
+  border-width: 1px;
+  border-color: black;
+  border-radius: 25px 0px 0px 25px;    /* 要素の境界の外側のカドを丸める */
+  background-color: rgba(FF, FF, FF, 1);
+  outline-style: none;    /* テキストボックスにフォーカスが当たっても枠線で囲まないようにする */
+  margin-right: 30px;
+}
+.search-button {
+  height: 25px;
+  width: 30px;	
+  position: absolute;     /* 親要素の位置を基準に絶対位置を指定 */
+  top: 0px;
+  left: 140px; 
+  border-style: none;
+  border-radius: 0px 25px 25px 0px;
+  background-color: #C0C0C0;
+}
+.search-icon {
+  font-size: 0.9rem;	    /* Font Awesomeのアイコンのサイズ */
+  position: relative;     /* 親要素の位置を基準に絶対位置を指定 */
+  top: 16%;
+  left: 18%;
+  color: white;         /* Font Awesomeのアイコンの色 */
+}
+.search-icon:hover {      /* アイコンの上にマウスが重なったとき */
+  color: black;         /* Font Awesomeのアイコンの色 */
+}
+
+.matching-way-select-box {
+  position: relative;
+  display: inline-block;
+}
+.matching-way-select-box select {
+  display: inline-block;
+  width: 88px;
+  height: 25px;
+  padding-left: 6px;
+  border-color: #FFFFFF;
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: black;
+  appearance: none;
+  cursor: pointer;
+  outline-style: none;
+}
+.matching-way-select-box select:focus {
+  color: #000;
+}
+.select__arrow {
+  position: absolute;
+  top: 9px;
+  left: 70px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 8px 5px 0 5px;
+  border-color: #c0c0c0 transparent transparent transparent;
+}
+.matching-way-select-box select:hover ~ .select__arrow,
+.matching-way-select-box select:focus ~ .select__arrow {
+  border-top-color: #000;
+}
+.matching-way-select-box select:disabled ~ .select__arrow {
+  border-top-color: #ccc;
+}
+
+.annotation {
+  font-size: 0.6em;
+}
+
+/* ハガキの向き指定 */
+.radio-button-group {
+  position: relative;
+  margin-top: 40px;
+}
+.radio-button {
+  position: absolute;     /* デフォルトのラジオボタンは使わないのでabsoluteにすることで一か所に重ねてまとめる */
+                          /* ラジオボタンに対応付けられたラベルがクリックされればラジオボタンがonになるので問題ない */
+  opacity: 0.0;           /* 不透明度 0.0なので非表示 */
+}
+.radio-button-label::before {   /* 要素の先頭にラジオボタンの外丸の図形を挿入する */
+  content: "";                  /* 文字列は挿入しないので空文字 */
+  position: relative;
+  display: inline-block;        /* 図形とラベルを横並びにする（inlineだと高さと幅を設定できない） */
+  border: 1px solid #C0C0C0;  /* ラジオボタンの外丸 線の太さ、種類、色を一括指定している */
+  border-radius: 100%;          /* 円形なので100%にする */
+  background-color: #f4f4f4;  /* ラジオボタンの内側の色 */
+  width: 1rem;
+  height: 1rem;
+  vertical-align: bottom;       /* 図形の縦位置を調整 */
+  margin-right: 5px;            /* 図形とラベルの間に余白を空ける */
+  cursor: pointer;              /* マウスカーソルを「手」にする */
+  transition: all 200ms ease;   /* all（すべてのプロパティ）を 200ms かけて変化させる。easeは変化の仕方を表すタイミング関数で加速して減速する。 */
+}
+.radio-button-label {
+  margin-right: 5px;            /* 次のラジオボタンとの間に余白を空ける */
+}
+.radio-button:checked + .radio-button-label::before { /* チェックされたラジオボタンの隣の要素 */
+  background-color: #808080;                        /* ラジオボタンの背景色 */
+  box-shadow: inset 0 0 0 4px #f4f4f4;              /* ラジオボタンの内側の周囲に影をつけることでボタンの内丸を表現する */
+                                                      /* 影の位置を内側に右に0px 下に0px 影のぼかしを0px 影の拡張を4px 色 */
+}
+.radio-button:focus + .radio-button-label::before {   /* フォーカスが当たったララジオボタンの隣の要素 */
+  border-color: #808080;                            /* チェックされたラジオボタンの外丸の色 */
+  outline-style: none;                                /* ラジオボタンにフォーカスが当たっても枠線で囲まないようにする */
+}
+
+.log {
+  font-size: 0.8em;
+}
+
+.result {
+  position: relative;
+}
+
+.result-title {
+  font-size: 1em;
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.result-count {
+  font-size: 0.9em;
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.result-address {
+  background-color: white;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  border-width: 0px;
+}
+
+.result-table {
+  /*
+    テーブルは列ごとに<ul>を配置している。
+    そうすることで、列の幅が文字列の長さで自動で調整され、各列の頭が揃うから。
+  */
+  display: flex;
+  padding: 0px;
+}
+
+.result-column {
+  /*
+    最初にすべての要素のpaddingとmarginを0pxに設定しているが、
+    動的に生成される要素に対しては効果がないかもしれない。
+  */
+  padding: 0px;
+  margin: 0px;
+}
+
+.result-item {
+  list-style: none;
+  margin: 0px 10px 0px 0px;
+  line-height: 1.25em;  /* 行間 */
+  white-space: nowrap;  /* 改行させない */
+  cursor: pointer;
+}

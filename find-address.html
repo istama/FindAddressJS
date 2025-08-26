@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <title>住所検索</title>
+        <!-- ページ概要文 -->
+        <meta name="description" content="住所を検索する" />
+        <!-- 表示領域の幅を端末やブラウザの幅に合わせて表示する（レスポンシブデザインでは必須） -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./css/stylesheet.css" />
+        <!-- Font Awesomeという無料アイコンを使用するためのCDN -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </head>
+    <body>
+        <div class="main">
+            <!-- 検索フォーム -->
+            <aside class="sidebar">
+                <div class="search-form">
+                    <p class="title">住所検索</p>
+
+                    <!-- 郵便番号 -->
+                    <div class="search-text-box">
+                        <input id="zipcode-input" class="search-word-input" type="text" placeholder="郵便番号" maxlength="7" autocomplete="off" />
+                        <div id="search-by-zipcode-button" class="search-button">
+                            <!-- 虫眼鏡のアイコンを表示 -->
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- 都道府県 -->
+                    <div class="search-text-box">
+                        <input id="prefecture-input" class="search-word-input" type="text" placeholder="都道府県" autocomplete="off" />
+                        <div id="search-by-prefecture-button" class="search-button">
+                            <!-- 虫眼鏡のアイコンを表示 -->
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        </div>
+
+                        <div class="matching-way-select-box">
+                            <select id="prefecture-matching-way-select">
+                                <option value="prefixMatch">先頭一致</option>
+                                <option value="partialMatch">部分一致</option>
+                                <option value="backwardMatch">後方一致</option>
+                                <option value="exactMatch">完全一致</option>
+                            </select>
+                            <div class="select__arrow"></div>
+                        </div>
+                    </div>
+
+                    <!-- 市区町村 -->
+                    <div class="search-text-box">
+                        <input id="city-input" class="search-word-input" type="text" placeholder="市区町村" autocomplete="off" />
+                        <div id="search-by-city-button" class="search-button">
+                            <!-- 虫眼鏡のアイコンを表示 -->
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        </div>
+
+                        <div class="matching-way-select-box">
+                            <select id="city-matching-way-select">
+                                <option value="prefixMatch">先頭一致</option>
+                                <option value="partialMatch">部分一致</option>
+                                <option value="backwardMatch">後方一致</option>
+                                <option value="exactMatch">完全一致</option>
+                            </select>
+                            <div class="select__arrow"></div>
+                        </div>
+                    </div>
+
+                    <!-- 町域 -->
+                    <div class="search-text-box">
+                        <input id="town-input" class="search-word-input" type="text" placeholder="町域" autocomplete="off" />
+                        <div id="search-by-town-button" class="search-button">
+                            <!-- 虫眼鏡のアイコンを表示 -->
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        </div>
+
+                        <div class="matching-way-select-box">
+                            <select id="town-matching-way-select">
+                                <option value="prefixMatch">先頭一致</option>
+                                <option value="partialMatch">部分一致</option>
+                                <option value="backwardMatch">後方一致</option>
+                                <option value="exactMatch">完全一致</option>
+                            </select>
+                            <div class="select__arrow"></div>
+                        </div>
+                    </div>
+                    <p class="annotation">※不明な文字は「？」を入力すれば全ての文字に一致する</p>
+
+                    <!-- 連携するマップサイト -->
+                    <div class="radio-button-group">
+                        <p>使用するマップ</p>
+                        <div id="map-radio-buttons">
+                            <input id="map-yahoo" class="radio-button" name="radio" type="radio" checked />
+                            <!-- name属性でラジオボタンのグループを設定する -->
+                            <label for="map-yahoo" class="radio-button-label">Yahoo Map</label>
+                            <!-- for属性をinputのid属性と同じにすることでラベルをクリックしてもラジオボタンがonになる -->
+                            <input id="map-google" class="radio-button" name="radio" type="radio" />
+                            <label for="map-google" class="radio-button-label">Google Map</label>
+                        </div>
+                    </div>
+
+                    <ul id="log" class="log"></ul>
+                </div>
+            </aside>
+
+            <!-- 検索結果 -->
+            <div class="result">
+                <p class="result-title">検索結果</p>
+                <p id="result-count" class="result-count">件数：0</p>
+                <p class="result-count">※検索結果の住所をダブルクリックすると地図が開けます</p>
+                <div>
+                    <div id="result-table" class="result-table"></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="./js/main-page-view.js"></script>
+        <script src="./js/main-page-presenter.js"></script>
+        <script src="./js/main-page-controller.js"></script>
+        <script src="./js/search-address-usecase.js"></script>
+        <script src="./js/open-map-page-usecase.js"></script>
+        <script src="./js/map-page-opener.js"></script>
+        <script src="./js/address_search/in-memory-address-repository.js"></script>
+        <script src="./js/address_search/address-list.js"></script>
+        <script src="./js/address_search/search-condition.js"></script>
+        <script src="./js/address_search/matcher.js"></script>
+        <script src="./js/address_search/romaji-kana-converter.js"></script>
+        <!--<script type="module">-->
+        <script>
+            "use strict";
+
+            const mainPageView = new MainPageView();
+            const mainPagePresenter = new MainPagePresenter(mainPageView);
+            const addressDatabase = new InMemoryAddressRepository(fullAddressList, kenList, kenYomiList, cityList, cityYomiList, townList, townYomiList);
+            const searchAddressUseCase = new SearchAddressUseCase(addressDatabase);
+            const mapPageOpener = new MapPageOpener();
+            const openMapPageUseCase = new OpenMapPageUseCase(mapPageOpener);
+            const mainPageController = new MainPageController(mainPageView, mainPagePresenter, searchAddressUseCase, openMapPageUseCase);
+
+            mainPageController.initialize();
+        </script>
+    </body>
+</html>
